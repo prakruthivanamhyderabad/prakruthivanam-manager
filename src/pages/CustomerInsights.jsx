@@ -58,8 +58,8 @@ export default function CustomerInsights({ user, toast, setSyncStatus }) {
 
   async function fetchAll() {
     const [txns, parties] = await Promise.all([
-      fetchAllRows('sales_transactions', '*', 'date'),
-      fetchAllRows('parties', '*', 'party_name')
+      fetchAllRows('sales_transactions', 'date,invoice_no,party_name,item_name,brand,category,qty,amount,transaction_type', 'date'),
+      fetchAllRows('parties', 'party_name,phone', 'party_name')
     ])
     setTransactions(txns || [])
     const pmap = {}

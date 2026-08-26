@@ -65,7 +65,7 @@ export default function OrderPlanning({ user, toast, setSyncStatus }) {
       { data: par }, { data: plans }
     ] = await Promise.all([
       fetchAllRows('products', '*', 'name'),
-      fetchAllRows('monthly_sales', '*', 'month'),
+      fetchAllRows('monthly_sales', 'month,item_name,item_code,category,qty_out,sale_amount', 'month'),
       supabase.from('supplier_pricelists').select('*').order('upload_date', { ascending: false }),
       supabase.from('planning_params').select('*'),
       supabase.from('order_plans').select('*, order_items(*)').order('created_at', { ascending: false }).limit(20)
